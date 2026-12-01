@@ -15,7 +15,7 @@ photos:
 video:
   src: /videos/gate-electromagnetic-lock-keypad.mp4
   poster: ../../assets/images/gate-electromagnetic-lock.jpg
-  caption: התקנת מנעול אלקטרו־מגנט עם קודן חשמלי לשער
+  caption: "סרטון ללא דיבור: התקנת קודן עם מנעול אלקטרו־מגנט לשער"
 faqs:
   - q: אתם עובדים עם ועדי בתים וקבלנים?
     a: כן. מתקינים ומתקנים קודנים ומנעולי אלקטרו־מגנט לבניינים, לשערים ולבתי עסק.

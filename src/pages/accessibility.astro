@@ -5,7 +5,7 @@ import { site } from '../data/site';
 ---
 <BaseLayout title={`הצהרת נגישות | ${site.name}`} description={`הצהרת הנגישות של אתר ${site.name}: התאמות הנגישות באתר ודרכי פנייה בנושא נגישות.`}>
   <div class="mx-auto max-w-site px-5 py-12 lg:py-16">
-    <h1 class="mb-8 text-section font-black text-gold">הצהרת נגישות</h1>
+    <h1 class="mb-8 text-section font-black text-heading">הצהרת נגישות</h1>
     <div class="prose-site">
       <p>אנחנו רוצים שכל אחד יוכל להשתמש באתר בקלות, כולל אנשים עם מוגבלות. האתר נבנה בהתאם לתקן הישראלי ת"י 5568, המבוסס על הנחיות WCAG ברמה AA.</p>
 
@@ -21,17 +21,15 @@ import { site } from '../data/site';
         <li>אין באתר תוסף נגישות חיצוני. הנגישות בנויה בתוך האתר עצמו.</li>
       </ul>
 
-      <h2>מה עוד לא נגיש</h2>
-      <ul>
-        <li>בסרטון שבדף קודנים ואלקטרו־מגנט אין כרגע כתוביות. <Missing what="לבדוק אם מדברים בסרטון, ואם כן להוסיף כתוביות" /></li>
-      </ul>
+      <h2>סרטונים</h2>
+      <p>הסרטון בדף קודנים ואלקטרו־מגנט הוא ללא דיבור, ולכן אין בו כתוביות. מה שרואים בו מתואר בטקסט שמתחתיו.</p>
       <p>אם נתקלתם בבעיית נגישות באתר, נשמח לשמוע ולתקן.</p>
 
       <h2>פנייה בנושא נגישות</h2>
       <ul>
-        <li>רכז הנגישות: <Missing what="שם רכז הנגישות" /></li>
+        <li>רכז הנגישות: {site.owner}</li>
         <li>טלפון: <a href={site.phoneHref} dir="ltr">{site.phoneDisplay}</a></li>
-        <li>דוא"ל: <Missing what="כתובת מייל לפניות נגישות" /></li>
+        <li>דוא"ל: <a href={`mailto:${site.email}`} dir="ltr">{site.email}</a></li>
       </ul>
 
       <p>ההצהרה עודכנה לאחרונה: <Missing what="תאריך עלייה לאוויר" /></p>

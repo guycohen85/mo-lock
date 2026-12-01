@@ -5,9 +5,9 @@ import { site } from '../data/site';
 ---
 <BaseLayout title={`מדיניות פרטיות | ${site.name}`} description={`מדיניות הפרטיות של אתר ${site.name}: אילו פרטים נאספים בטופס, למה ולמי הם מועברים.`}>
   <div class="mx-auto max-w-site px-5 py-12 lg:py-16">
-    <h1 class="mb-8 text-section font-black text-gold">מדיניות פרטיות</h1>
+    <h1 class="mb-8 text-section font-black text-heading">מדיניות פרטיות</h1>
     <div class="prose-site">
-      <p>האתר שייך ל{site.name} <Missing what="שם בעל העסק ומספר עוסק" />. כאן מוסבר אילו פרטים אנחנו אוספים, למה, ומה הזכויות שלכם.</p>
+      <p>האתר שייך לעסק {site.businessName} של {site.owner}, מספר עוסק {site.businessId}. כאן מוסבר אילו פרטים אנחנו אוספים, למה, ומה הזכויות שלכם.</p>
 
       <h2>אילו פרטים נאספים</h2>
       <p>פרטים נאספים רק אם תשאירו אותם בטופס יצירת הקשר: שם, טלפון, סוג השירות, עיר ופרטים שתבחרו לכתוב. אינכם חייבים למסור את הפרטים לפי חוק. בלי שם וטלפון לא נוכל לחזור אליכם, ואפשר תמיד להתקשר או לשלוח וואטסאפ במקום.</p>
@@ -22,7 +22,7 @@ import { site } from '../data/site';
       <p>האתר לא משתמש בעוגיות, בכלי מעקב או בכלי סטטיסטיקה, ולא מציג פרסומות.</p>
 
       <h2>הזכויות שלכם</h2>
-      <p>אתם רשאים לבקש לעיין במידע שנשמר עליכם, לתקן אותו או למחוק אותו. פנו אלינו בטלפון <a href={site.phoneHref} dir="ltr">{site.phoneDisplay}</a> או בדוא"ל <Missing what="כתובת מייל לפניות פרטיות" />.</p>
+      <p>אתם רשאים לבקש לעיין במידע שנשמר עליכם, לתקן אותו או למחוק אותו. פנו אלינו בטלפון <a href={site.phoneHref} dir="ltr">{site.phoneDisplay}</a> או בדוא"ל <a href={`mailto:${site.email}`} dir="ltr">{site.email}</a>.</p>
 
       <p>המדיניות עודכנה לאחרונה: <Missing what="תאריך עלייה לאוויר" /></p>
     </div>

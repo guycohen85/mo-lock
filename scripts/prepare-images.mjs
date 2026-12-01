@@ -23,6 +23,9 @@ const jobs = [
   ['handle-installed-curved.jpg', 'handle-curved-installed.jpg', null],
   ['handles-new-silver-oval-plates.jpg', 'handles-new-silver.jpg', null],
   ['handles-new-black.jpg', 'handles-new-black.jpg', null],
+  // WhatsApp screenshots: drop the black bars above and below the photo
+  ['elock-wize-pro-vision-shabbat-approval.jpg', 'elock-shabbat-approval.jpg', { left: 0, top: 245, width: 945, height: 1334 }],
+  ['elock-box-and-wifi-bridge.jpg', 'elock-box-wifi-bridge.jpg', { left: 0, top: 405, width: 945, height: 1045 }],
 ];
 
 for (const [src, out, crop] of jobs) {

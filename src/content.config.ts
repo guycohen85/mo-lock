@@ -17,7 +17,15 @@ const services = defineCollection({
       /** Content the client still has to supply, shown as [חסר: ...] */
       missing: z.array(z.string()).default([]),
       photos: z
-        .array(z.object({ src: image(), alt: z.string(), caption: z.string() }))
+        .array(
+          z.object({
+            src: image(),
+            alt: z.string(),
+            caption: z.string(),
+            /** Show uncropped (documents, certificates) instead of a square tile */
+            whole: z.boolean().default(false),
+          }),
+        )
         .default([]),
       video: z
         .object({ src: z.string(), poster: image(), caption: z.string() })

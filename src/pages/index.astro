@@ -7,10 +7,11 @@ import CtaButtons from '../components/CtaButtons.astro';
 import SectionHead from '../components/SectionHead.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Missing from '../components/Missing.astro';
-import { site, areas, heroServices, services, lockTypes, faqs } from '../data/site';
+import { site, areas, heroServices, services, lockTypes, faqs, smartLockPoints } from '../data/site';
 
 import heroImg from '../assets/images/smart-lock-installed.jpg';
 import certImg from '../assets/images/elock-certificate.jpg';
+import shabbatImg from '../assets/images/elock-shabbat-approval.jpg';
 import cylinderImg from '../assets/images/cylinder-installation.jpg';
 import gateLockImg from '../assets/images/gate-electromagnetic-lock.jpg';
 import gateKeypadImg from '../assets/images/gate-keypad.jpg';
@@ -43,42 +44,44 @@ const trust = [
   description="מנעולן מוסמך ומתקין מורשה elock: פריצת דלתות ורכבים, החלפת צילינדרים ומנגנונים, מנעולים חכמים, ידיות ועיניות דיגיטליות. שירות ביבנה, אשדוד, רחובות ובכל השפלה והמרכז."
 >
   <!-- Hero: services above the fold (client request) -->
-  <section class="relative overflow-hidden py-10 lg:pt-18 lg:pb-20 bg-[radial-gradient(800px_400px_at_85%_0%,oklch(75.3%_0.127_85/0.16),transparent_60%)]">
+  <section class="relative overflow-hidden bg-deep py-10 lg:pt-16 lg:pb-18">
     <div class="mx-auto grid max-w-site items-center gap-12 px-5 lg:grid-cols-[1.15fr_.85fr]">
       <div>
-        <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/40 px-3.5 py-1.5 text-sm font-medium text-gold-light">
+        <p class="mb-5 inline-flex items-center gap-2 rounded-full bg-yellow/12 px-3.5 py-1.5 text-sm font-bold text-yellow">
           <Icon name="award" class="size-4.5" /> מנעולן מוסמך · {site.warranty}
         </p>
         <h1 class="mb-6 text-display font-black">
-          <span class="text-silver">מנעולן מוסמך</span><br />
-          <span class="text-gold">בכל אזור {site.region}</span>
+          <span class="text-heading">מנעולן מוסמך</span><br />
+          <span class="text-yellow">בכל אזור {site.region}</span>
         </h1>
         <ul class="mb-8 grid gap-x-6 gap-y-2.5 sm:grid-cols-2" aria-label="השירותים העיקריים">
           {heroServices.map((s) => (
             <li class="flex items-start gap-2.5 text-[1.08rem] leading-snug font-medium">
-              <Icon name={s.icon} class="mt-px size-5.5 shrink-0 text-gold" />
-              <span>{s.title}{s.note && <small class="block text-sm text-gold-light">{s.note}</small>}</span>
+              <Icon name={s.icon} class="mt-px size-5.5 shrink-0 text-yellow" />
+              <span>{s.title}{s.note && <small class="block text-sm text-yellow">{s.note}</small>}</span>
             </li>
           ))}
         </ul>
         <CtaButtons />
       </div>
-      <div class="relative aspect-16/11 overflow-hidden rounded-photo border border-gold/35 shadow-photo lg:aspect-4/5">
+      <div class="crescent">
+      <div class="relative aspect-16/11 overflow-hidden rounded-photo border border-line shadow-photo lg:aspect-4/5">
         <Image src={heroImg} alt="מנעול חכם עם טביעת אצבע וקודן, מותקן על דלת" widths={[480, 820]} sizes="(min-width: 1024px) 420px, 100vw" class="size-full object-cover" loading="eager" fetchpriority="high" />
-        <p class="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-[0.875rem] border border-line bg-bg/85 px-4 py-3 backdrop-blur-sm">
-          <Icon name="shield" class="size-5.5 text-gold" /><span><b class="text-gold-light">אחריות שנה</b> על כל התקנה</span>
+        <p class="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-[0.875rem] bg-card px-4 py-3">
+          <Icon name="shield" class="size-5.5 text-amber" /><span><b class="text-yellow">שנה אחריות</b> על ההתקנה</span>
         </p>
+      </div>
       </div>
     </div>
   </section>
 
   <!-- Trust strip -->
-  <div class="border-y border-line bg-bg-2">
+  <div class="bg-yellow text-ink">
     <ul class="mx-auto grid max-w-site grid-cols-2 px-5 lg:grid-cols-4">
       {trust.map((t, i) => (
-        <li class:list={['flex items-center gap-3.5 px-3 py-5 lg:px-4.5 lg:py-6', i % 2 === 1 && 'border-s border-line', i >= 2 && 'max-lg:border-t lg:border-s']}>
-          <Icon name={t.icon} class="size-8.5 shrink-0 text-gold" />
-          <div><b class="block">{t.title}</b><small class="text-sm text-muted">{t.sub}</small></div>
+        <li class:list={['flex items-center gap-3.5 px-3 py-5 lg:px-4.5 lg:py-6', i % 2 === 1 && 'border-s border-ink/20', i >= 2 && 'max-lg:border-t max-lg:border-ink/20 lg:border-s lg:border-ink/20']}>
+          <Icon name={t.icon} class="size-8 shrink-0" />
+          <div><b class="block">{t.title}</b><small class="text-sm">{t.sub}</small></div>
         </li>
       ))}
     </ul>
@@ -94,41 +97,49 @@ const trust = [
           const Tag = href ? 'a' : 'div';
           return (
             <li>
-              <Tag href={href} class:list={['grid h-full grid-cols-[auto_1fr] items-start gap-x-4 gap-y-1 rounded-card border border-line bg-card p-4 sm:grid-cols-1 sm:content-start sm:gap-3 sm:px-5 sm:py-6', href && 'transition-colors hover:border-gold/60']}>
-                <span class="row-span-3 grid size-11 place-items-center rounded-full border-[1.5px] border-gold text-gold-light sm:row-span-1 sm:size-13">
+              <Tag href={href} class:list={['grid h-full grid-cols-[auto_1fr] items-start gap-x-4 gap-y-1 rounded-card border border-line bg-card p-4 sm:grid-cols-1 sm:content-start sm:gap-3 sm:px-5 sm:py-6', href && 'transition hover:-translate-y-0.75 hover:border-yellow hover:shadow-card']}>
+                <span class="row-span-3 grid size-11 place-items-center rounded-[0.875rem] bg-tile text-yellow sm:row-span-1 sm:size-13">
                   <Icon name={s.icon} class="size-5.5 sm:size-6.5" />
                 </span>
-                <h3 class="text-lg font-bold">{s.title}</h3>
+                <h3 class="text-lg font-bold text-heading">{s.title}</h3>
                 <p class="text-[0.93rem] text-muted">{s.summary}</p>
-                {href && <span class="text-sm font-medium text-gold-light" aria-hidden="true">לפרטים ←</span>}
+                {href && <span class="text-sm font-medium text-yellow" aria-hidden="true">לפרטים ←</span>}
               </Tag>
             </li>
           );
         })}
       </ul>
       <div class="mt-10 text-center">
-        <h3 class="mb-3.5 text-xl font-bold">התקנה ופריצה לכל סוגי הדלתות והמנעולים</h3>
+        <h3 class="mb-3.5 text-xl font-bold text-heading">התקנה ופריצה לכל סוגי הדלתות והמנעולים</h3>
         <ul class="mx-auto flex max-w-240 flex-wrap justify-center gap-2">
-          {lockTypes.map((t) => <li class="rounded-full border border-line px-3.5 py-1.5 text-[0.95rem] text-muted">{t}</li>)}
+          {lockTypes.map((t) => <li class="rounded-full border border-line bg-card px-3.5 py-1.5 text-[0.95rem] text-muted">{t}</li>)}
         </ul>
       </div>
     </div>
   </section>
 
   <!-- elock -->
-  <section class="bg-[linear-gradient(180deg,var(--color-bg-2),var(--color-bg))] py-15 lg:py-21" aria-labelledby="smart-locks">
+  <section class="bg-bg-2 py-15 lg:py-21" aria-labelledby="smart-locks">
     <div class="mx-auto grid max-w-site items-center gap-14 px-5 lg:grid-cols-[1.2fr_.8fr]">
       <div>
-        <p class="mb-5 inline-flex rounded-full border border-gold/40 px-3.5 py-1.5 text-sm font-medium text-gold-light">מתקין מורשה elock</p>
-        <h2 id="smart-locks" class="mb-3.5 text-section font-black"><span class="text-silver">מנעול חכם.</span> <span class="text-gold">בלי מפתחות.</span></h2>
+        <p class="mb-5 inline-flex rounded-full bg-tile px-3.5 py-1.5 text-sm font-bold text-yellow">מתקין מורשה elock</p>
+        <h2 id="smart-locks" class="mb-3.5 text-section font-black"><span class="text-heading">מנעול חכם.</span> <span class="text-yellow">בלי מפתחות.</span></h2>
         <p class="mb-4 text-lg text-muted">התקנה מקצועית של מנעולים חכמים של elock, על ידי מתקין שעבר הדרכה והוסמך על ידי החברה. פותחים את הדלת בקוד, בטביעת אצבע או מהטלפון, לפי הדגם.</p>
-        <p class="mb-7"><Missing what="דגמים, יתרונות ושאלות נפוצות על מנעולים חכמים" /></p>
-        <div class="flex flex-wrap gap-3"><a class="btn btn-gold" href="#contact">הזמינו התקנה</a><a class="btn border border-line text-text" href="/services/smart-locks/">עוד על מנעולים חכמים</a></div>
+        <ul class="mb-7 grid gap-2.5">
+          {smartLockPoints.map((t) => <li class="flex items-start gap-2.5"><Icon name="check" class="mt-0.5 size-5.5 shrink-0 text-yellow" /><span>{t}</span></li>)}
+        </ul>
+        <div class="flex flex-wrap gap-3"><a class="btn btn-call" href="#contact">הזמינו התקנה</a><a class="btn border border-line text-text" href="/services/smart-locks/">עוד על מנעולים חכמים</a></div>
       </div>
-      <figure class="overflow-hidden rounded-photo border border-line bg-card">
-        <Image src={certImg} alt="תעודת הסמכה של elock: עבר הדרכה ומוסמך להתקנת מוצרי אילוק" widths={[480, 900]} sizes="(min-width: 1024px) 440px, 100vw" class="w-full" />
-        <figcaption class="px-4 py-3 text-sm text-muted">תעודת ההסמכה מ־elock</figcaption>
-      </figure>
+      <div class="grid grid-cols-2 items-start gap-3 lg:gap-4">
+        <figure class="overflow-hidden rounded-card border border-line bg-card">
+          <Image src={certImg} alt="תעודת הסמכה של elock: עבר הדרכה ומוסמך להתקנת מוצרי אילוק" widths={[320, 640]} sizes="(min-width: 1024px) 220px, 50vw" class="w-full" />
+          <figcaption class="px-3 py-2.5 text-sm text-muted">תעודת ההסמכה מ־elock</figcaption>
+        </figure>
+        <figure class="overflow-hidden rounded-card border border-line bg-card">
+          <Image src={shabbatImg} alt="אישור הלכתי של מכון צומת למנעול החכם Elock Wize Pro Vision, לשימוש בשבת ובחג, בתוקף עד 30/06/2029" widths={[320, 640]} sizes="(min-width: 1024px) 220px, 50vw" class="w-full" />
+          <figcaption class="px-3 py-2.5 text-sm text-muted">אישור מכון צומת לשבת ולחג (Wize Pro Vision)</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -181,7 +192,7 @@ const trust = [
         {faqs.map((f) => (
           <details class="group rounded-xl border border-line bg-card px-5.5 py-4.5">
             <summary class="flex cursor-pointer list-none justify-between gap-3 text-[1.05rem] font-bold [&::-webkit-details-marker]:hidden">
-              {f.q}<span class="text-2xl leading-none text-gold-light group-open:hidden" aria-hidden="true">+</span><span class="hidden text-2xl leading-none text-gold-light group-open:inline" aria-hidden="true">−</span>
+              {f.q}<span class="text-2xl leading-none text-yellow group-open:hidden" aria-hidden="true">+</span><span class="hidden text-2xl leading-none text-yellow group-open:inline" aria-hidden="true">−</span>
             </summary>
             <p class="mt-2.5 text-muted">{f.a}</p>
           </details>
@@ -191,12 +202,12 @@ const trust = [
   </section>
 
   <!-- Contact -->
-  <section class="border-t border-line py-15 lg:py-21" aria-labelledby="contact">
+  <section class="bg-deep py-15 lg:py-21" aria-labelledby="contact">
     <div class="mx-auto grid max-w-site items-start gap-12 px-5 lg:grid-cols-2">
       <div>
-        <h2 id="contact" class="mb-3 text-section font-black"><span class="text-silver">צריכים מנעולן?</span><br /><span class="text-gold">דברו איתנו</span></h2>
+        <h2 id="contact" class="mb-3 text-section font-black"><span class="text-heading">צריכים מנעולן?</span><br /><span class="text-yellow">דברו איתנו</span></h2>
         <p class="text-lg text-muted">הכי מהיר: שיחה או וואטסאפ. אפשר גם להשאיר פרטים, ונחזור אליכם.</p>
-        <a class="my-6 inline-flex items-center gap-3 text-phone font-black text-gold" href={site.phoneHref} dir="ltr">
+        <a class="my-6 inline-flex items-center gap-3 text-phone font-black text-yellow" href={site.phoneHref} dir="ltr">
           <Icon name="phone" class="size-10" />{site.phoneDisplay}
         </a>
         <CtaButtons />

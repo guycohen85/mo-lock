@@ -3,27 +3,31 @@
 /* Design tokens: the only colors, fonts, radii and shadows the site may use. See DESIGN.md. */
 @theme {
   --color-*: initial;
-  --color-bg: oklch(15% 0.002 286);
-  --color-bg-2: oklch(19.2% 0.004 286);
-  --color-card: oklch(21% 0.006 286);
-  --color-line: oklch(28.7% 0.007 286);
-  --color-field: oklch(16.9% 0.004 286);
-  --color-field-line: oklch(52% 0.01 286);
-  --color-text: oklch(96.1% 0.001 286);
-  --color-muted: oklch(72.7% 0.01 286);
-  --color-silver: oklch(84.5% 0.009 265);
-  --color-gold: oklch(75.3% 0.127 85);
-  --color-gold-light: oklch(87.3% 0.114 89);
-  --color-gold-dark: oklch(58.7% 0.105 81);
-  --color-ink: oklch(17.8% 0 0);
+  /* Dark navy palette from the logo (mockup F, chosen 2026-12-01) */
+  --color-bg: #071a38;
+  --color-bg-2: #0a2147;
+  --color-deep: #04122b;
+  --color-foot: #030c1f;
+  --color-card: #0e2852;
+  --color-line: #1f3d6e;
+  --color-field: #071a38;
+  --color-field-line: #7186ad;
+  --color-tile: #1a3f7d;
+  --color-heading: #ffffff;
+  --color-text: #eef2fa;
+  --color-muted: #b3c0d9;
+  --color-yellow: #fcd20a;
+  --color-yellow-hover: #ffdc33;
+  --color-amber: #eea21b;
+  --color-ink: #061a3b;
   --color-wa: oklch(76.1% 0.201 150);
   --color-wa-ink: oklch(24.8% 0.063 149);
   --color-missing: oklch(80.7% 0.137 86);
-  --color-missing-bg: oklch(75.3% 0.127 85 / 0.12);
+  --color-missing-bg: oklch(75.3% 0.127 85 / 0.14);
 
   --font-sans: var(--font-heebo), system-ui, sans-serif;
 
-  --text-display: clamp(2.3rem, 5vw, 3.8rem);
+  --text-display: clamp(2.3rem, 5vw, 3.7rem);
   --text-display--line-height: 1.1;
   --text-section: clamp(1.8rem, 3.5vw, 2.6rem);
   --text-section--line-height: 1.2;
@@ -34,14 +38,18 @@
   --radius-card: 1rem;
   --radius-photo: 1.5rem;
 
-  --shadow-cta: 0 6px 24px oklch(75.3% 0.127 85 / 0.3);
-  --shadow-photo: 0 30px 80px oklch(0% 0 0 / 0.6);
+  --shadow-cta: 0 6px 20px rgb(238 162 27 / 0.3);
+  --shadow-photo: 0 30px 70px rgb(0 0 0 / 0.45);
+  --shadow-card: 0 12px 28px rgb(0 0 0 / 0.35);
+  /* yellow crescent around the hero photo, echoing the arc in the logo */
+  --shadow-crescent: 26px 26px 0 0 var(--color-yellow);
 
   --container-site: 72.5rem;
 }
 
 @layer base {
   html {
+    color-scheme: dark;
     background: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-sans);
@@ -55,7 +63,7 @@
     *, *::before, *::after { transition: none !important; animation: none !important; }
   }
   :focus-visible {
-    outline: 3px solid var(--color-gold-light);
+    outline: 3px solid var(--color-amber);
     outline-offset: 3px;
   }
   [id] { scroll-margin-top: 6rem; }
@@ -69,28 +77,39 @@
     transition: transform 0.15s, box-shadow 0.15s;
   }
   .btn:hover { transform: translateY(-2px); }
-  .btn-gold {
-    background: linear-gradient(180deg, var(--color-gold-light), var(--color-gold));
-    color: var(--color-ink); box-shadow: var(--shadow-cta);
+  .btn-call {
+    background: var(--color-yellow); color: var(--color-ink); box-shadow: var(--shadow-cta);
+    transition: transform 0.15s, background-color 0.15s;
   }
+  .btn-call:hover { background: var(--color-yellow-hover); }
   .btn-wa { background: var(--color-wa); color: var(--color-wa-ink); }
+
+  /* Yellow crescent behind the hero photo (desktop only), like the arc around the padlock in the logo */
+  .crescent { position: relative; isolation: isolate; }
+  @media (min-width: 64rem) {
+    .crescent::before {
+      content: ""; position: absolute; z-index: -1; pointer-events: none;
+      inset-block: -4% 6%; inset-inline: 6% -8%;
+      border-radius: 50%; box-shadow: var(--shadow-crescent);
+    }
+  }
 }
 
 /* Long-form text (service pages, legal pages). No typography plugin: tokens only. */
 @layer components {
   .prose-site { color: var(--color-muted); font-size: 1.075rem; max-width: 70ch; }
   .prose-site > * + * { margin-top: 1rem; }
-  .prose-site h2 { margin-top: 2.25rem; color: var(--color-gold); font-size: 1.5rem; font-weight: 900; line-height: 1.3; }
+  .prose-site h2 { margin-top: 2.25rem; color: var(--color-heading); font-size: 1.5rem; font-weight: 900; line-height: 1.3; }
   .prose-site h3 { margin-top: 1.75rem; color: var(--color-text); font-size: 1.2rem; font-weight: 700; }
   .prose-site > h2:first-child { margin-top: 0; }
   .prose-site strong { color: var(--color-text); }
   .prose-site ul { list-style: disc; padding-inline-start: 1.25rem; }
   .prose-site ol { list-style: decimal; padding-inline-start: 1.25rem; }
   .prose-site li + li { margin-top: 0.35rem; }
-  .prose-site li::marker { color: var(--color-gold); }
-  .prose-site a { color: var(--color-gold-light); text-decoration: underline; text-underline-offset: 3px; }
+  .prose-site li::marker { color: var(--color-yellow); }
+  .prose-site a { color: var(--color-yellow); text-decoration: underline; text-underline-offset: 3px; }
   .prose-site blockquote {
-    border-inline-start: 3px solid var(--color-gold); background: var(--color-card);
+    border-inline-start: 3px solid var(--color-yellow); background: var(--color-card);
     border-radius: var(--radius-field); padding: 0.75rem 1rem; color: var(--color-text);
   }
   .prose-site .not-prose ul, .prose-site ul.not-prose { list-style: none; padding-inline-start: 0; }

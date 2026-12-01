@@ -1,7 +1,8 @@
 ---
-// Redrawn client logo (see decisions.md). Use once per page: the SVG has an internal mask id.
-import Mark from '../assets/logo/mo-mark.svg';
-interface Props { class?: string }
-const { class: className = 'h-11 w-auto' } = Astro.props;
+// Client logo (transparent PNG, 2026-12-01), light variant for the dark site: navy -> white, yellow arc kept.
+import { Image } from 'astro:assets';
+import logo from '../assets/logo/mo-logo-light.png';
+interface Props { class?: string; eager?: boolean }
+const { class: className = 'h-14 w-auto', eager = false } = Astro.props;
 ---
-<Mark class={className} aria-hidden="true" />
+<Image src={logo} alt="" widths={[150, 300]} sizes="150px" class={className} loading={eager ? 'eager' : 'lazy'} />
