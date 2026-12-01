@@ -1,0 +1,11 @@
+// Cloudflare Workers static assets: serves the Astro build output (dist/). No server code.
+// The Worker name in the Cloudflare dashboard must match "name".
+{
+  "name": "mo-lock",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown URLs get the site's own 404 page (src/pages/404.astro)
+    "not_found_handling": "404-page"
+  }
+}
