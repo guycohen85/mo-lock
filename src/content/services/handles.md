@@ -15,6 +15,9 @@ photos:
   - src: ../../assets/images/handle-curved-installed.jpg
     alt: ידית ניקל מעוצבת מותקנת על דלת לבנה
     caption: ידית מעוצבת לדלת פנים
+  - src: ../../assets/images/handle-armored-door.jpg
+    alt: ידית ניקל עם שילדה אובלית ונעילה, מותקנת בפלדלת לבנה
+    caption: ידית עם שילדה בפלדלת
   - src: ../../assets/images/handles-new-silver.jpg
     alt: זוג ידיות ניקל עם שילדות אובליות, באריזה
     caption: ידיות חדשות לפני התקנה

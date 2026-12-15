@@ -26,6 +26,12 @@ const jobs = [
   // WhatsApp screenshots: drop the black bars above and below the photo
   ['elock-wize-pro-vision-shabbat-approval.jpg', 'elock-shabbat-approval.jpg', { left: 0, top: 245, width: 945, height: 1334 }],
   ['elock-box-and-wifi-bridge.jpg', 'elock-box-wifi-bridge.jpg', { left: 0, top: 405, width: 945, height: 1045 }],
+  // 2026-12-15 batch
+  ['elock-installed-brown-door.jpg', 'elock-installed-brown-door.jpg', null],
+  ['smart-lock-screen-camera-installed.jpg', 'smart-lock-screen-installed.jpg', null],
+  ['handle-white-armored-door.jpg', 'handle-armored-door.jpg', null],
+  // WhatsApp screenshot: drop the white bars, crop to head and hands (4:5)
+  ['maor-at-work-screenshot.jpg', 'maor-at-work.jpg', { left: 0, top: 300, width: 945, height: 1181 }],
 ];
 
 for (const [src, out, crop] of jobs) {

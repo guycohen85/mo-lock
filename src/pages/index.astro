@@ -18,12 +18,18 @@ import gateKeypadImg from '../assets/images/gate-keypad.jpg';
 import handleImg from '../assets/images/handle-with-thumbturn.jpg';
 import peepholeImg from '../assets/images/digital-peephole.jpg';
 import safeImg from '../assets/images/safe-keypad.jpg';
+import maorImg from '../assets/images/maor-at-work.jpg';
+import smartScreenImg from '../assets/images/smart-lock-screen-installed.jpg';
+import elockDoorImg from '../assets/images/elock-installed-brown-door.jpg';
 
 // card slug -> service page URL (only services that have their own page)
 const pageFor = new Map<string, string>();
 for (const p of await getCollection('services')) for (const c of p.data.cards) pageFor.set(c, `/services/${p.id}/`);
 
 const work = [
+  { img: maorImg, caption: 'מאור בעבודה אצל לקוח', alt: 'מאור, בעל העסק, עובד על דלת כניסה; מעליו עינית דיגיטלית' },
+  { img: elockDoorImg, caption: 'מנעול חכם של elock בדלת כניסה', alt: 'מנעול חכם של elock עם ידית עגולה, מותקן בדלת כניסה חומה' },
+  { img: smartScreenImg, caption: 'מנעול חכם עם מסך ומצלמה', alt: 'מנעול חכם שחור מותקן בדלת, במסך רואים את המסדרון שמחוץ לדלת' },
   { img: cylinderImg, caption: 'החלפת צילינדר בדלת כניסה', alt: 'צילינדר חדש עם מפתח, מותקן בדלת כניסה' },
   { img: gateLockImg, caption: 'מנעול אלקטרו־מגנט לשער', alt: 'מנעול אלקטרו־מגנט מותקן על שער מתכת' },
   { img: gateKeypadImg, caption: 'קודן לשער', alt: 'קודן מתכתי מותקן על עמוד של שער' },
@@ -124,7 +130,7 @@ const trust = [
       <div>
         <p class="mb-5 inline-flex rounded-full bg-tile px-3.5 py-1.5 text-sm font-bold text-yellow">מתקין מורשה elock</p>
         <h2 id="smart-locks" class="mb-3.5 text-section font-black"><span class="text-heading">מנעול חכם.</span> <span class="text-yellow">בלי מפתחות.</span></h2>
-        <p class="mb-4 text-lg text-muted">התקנה מקצועית של מנעולים חכמים של elock, על ידי מתקין שעבר הדרכה והוסמך על ידי החברה. פותחים את הדלת בקוד, בטביעת אצבע או מהטלפון, לפי הדגם.</p>
+        <p class="mb-4 text-lg text-muted">התקנה מקצועית של מנעולים חכמים של elock, על ידי מתקין שעבר הדרכה והוסמך על ידי החברה. לפי הדגם, פותחים את הדלת מרחוק מהטלפון, בקוד, בצ'יפ, בשלט, בטביעת אצבע או בזיהוי פנים, ואפשר לשלוח קוד זמני.</p>
         <ul class="mb-7 grid gap-2.5">
           {smartLockPoints.map((t) => <li class="flex items-start gap-2.5"><Icon name="check" class="mt-0.5 size-5.5 shrink-0 text-yellow" /><span>{t}</span></li>)}
         </ul>
