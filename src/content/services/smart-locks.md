@@ -15,6 +15,15 @@ photos:
   - src: ../../assets/images/smart-lock-screen-installed.jpg
     alt: מנעול חכם שחור מותקן בדלת, במסך רואים את המסדרון שמחוץ לדלת
     caption: מנעול חכם עם מסך ומצלמה, ממותג נוסף
+  - src: ../../assets/images/techom-smart-lock-installed.jpg
+    alt: מנעול חכם שחור של Techom עם מצלמה, זיהוי פנים וחיישן טביעת אצבע, מותקן בדלת כניסה בהירה
+    caption: מנעול חכם של Techom בדלת כניסה
+  - src: ../../assets/images/door-prepared-for-smart-lock.jpg
+    alt: דלת כניסה בהירה עם פתחים חתוכים וצילינדר, לפני הרכבת המנעול החכם
+    caption: הכנת הדלת להתקנת מנעול חכם
+  - src: ../../assets/images/techom-smart-lock-in-hand.jpg
+    alt: יד מחזיקה מנעול חכם חדש של Techom, עדיין בניילון, מעל האריזה
+    caption: מנעול חכם חדש, לפני התקנה
   - src: ../../assets/images/elock-certificate.jpg
     alt: תעודת הסמכה של elock, עבר הדרכה ומוסמך להתקנת מוצרי אילוק
     caption: תעודת ההסמכה מ־elock
@@ -26,6 +35,14 @@ photos:
   - src: ../../assets/images/elock-box-wifi-bridge.jpg
     alt: קופסת מנעול חכם של elock וקופסת גשר Wi-Fi, לפני התקנה
     caption: מנעול חכם של elock וגשר Wi-Fi, לפני התקנה
+  - src: ../../assets/images/techom-k19-alfa-box.jpg
+    alt: קופסה של מנעול חכם Techom, דגם K19-ALFA
+    caption: מנעול חכם Techom K19-ALFA, באריזה
+    whole: true
+video:
+  src: /videos/smart-lock-tag-opening.mp4
+  poster: ../../assets/images/smart-lock-tag-opening.jpg
+  caption: "סרטון ללא קול: מצמידים צ'יפ למנעול החכם, הטבעת נדלקת בירוק והדלת נפתחת"
 faqs:
   - q: אתה מתקין מורשה של elock?
     a: כן. עברתי הדרכה של elock (דיגיטל אילוק אינטרנשיונל), ואני מוסמך להתקנת מוצרי אילוק.

@@ -1,6 +1,7 @@
 // One-off: crop and resize raw client photos (assets/from-client, kept out of git)
 // into src/assets/images (committed). Astro's <Image> then makes WebP variants at build.
-// Run: node scripts/prepare-images.mjs
+// Run: node scripts/prepare-images.mjs            (all images)
+//      node scripts/prepare-images.mjs a.jpg b.jpg (only these outputs)
 import sharp from 'sharp';
 
 const SRC = 'assets/from-client/';
@@ -32,9 +33,20 @@ const jobs = [
   ['handle-white-armored-door.jpg', 'handle-armored-door.jpg', null],
   // WhatsApp screenshot: drop the white bars, crop to head and hands (4:5)
   ['maor-at-work-screenshot.jpg', 'maor-at-work.jpg', { left: 0, top: 300, width: 945, height: 1181 }],
+  // 2027-01-01 batch
+  ['techom-smart-lock-installed.jpg', 'techom-smart-lock-installed.jpg', null],
+  ['door-prepared-for-smart-lock.jpg', 'door-prepared-for-smart-lock.jpg', null],
+  // drop the empty bottom, so the square tile centers on the camera and touch panel
+  ['techom-smart-lock-in-hand.jpg', 'techom-smart-lock-in-hand.jpg', { left: 0, top: 0, width: 899, height: 1300 }],
+  // box only: drop the table, the second box and the phone
+  ['techom-k19-alfa-box.jpg', 'techom-k19-alfa-box.jpg', { left: 0, top: 0, width: 1600, height: 1040 }],
+  // video poster (frame at 15.1s)
+  ['smart-lock-tag-opening-frame.jpg', 'smart-lock-tag-opening.jpg', null],
 ];
+const only = process.argv.slice(2);
 
 for (const [src, out, crop] of jobs) {
+  if (only.length && !only.includes(out)) continue;
   let img = sharp(SRC + src).rotate();
   if (crop) img = img.extract(crop);
   const info = await img
